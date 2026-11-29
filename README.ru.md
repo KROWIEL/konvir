@@ -12,11 +12,12 @@
 
 [![Скачать для Windows](https://img.shields.io/badge/Скачать_для-Windows_10_%2F_11-4f46e5?style=for-the-badge)](https://github.com/KROWIEL/konvir/releases/latest/download/Konvir-win-Setup.exe)
 [![Скачать для macOS](https://img.shields.io/badge/Скачать_для-macOS_13+-4f46e5?style=for-the-badge)](https://github.com/KROWIEL/konvir/releases/latest/download/Konvir-osx-Setup.pkg)
+[![Скачать для Linux](https://img.shields.io/badge/Скачать_для-Linux_AppImage-4f46e5?style=for-the-badge)](https://github.com/KROWIEL/konvir/releases/latest/download/Konvir.AppImage)
 
 [![Последняя версия](https://img.shields.io/github/v/release/KROWIEL/konvir?color=4f46e5&label=версия)](https://github.com/KROWIEL/konvir/releases/latest)
 [![Загрузки](https://img.shields.io/github/downloads/KROWIEL/konvir/total?color=4f46e5&label=загрузки)](https://github.com/KROWIEL/konvir/releases)
 ![Цена: бесплатно](https://img.shields.io/badge/цена-бесплатно-16a34a)
-![Windows и macOS](https://img.shields.io/badge/работает_на-Windows_%7C_macOS-555)
+![Windows, macOS и Linux](https://img.shields.io/badge/работает_на-Windows_%7C_macOS_%7C_Linux-555)
 
 [Сайт](https://krowiel.github.io/konvir/) · [English](README.md) · Русский
 
@@ -46,7 +47,8 @@
 
 1. Выделите файлы в Проводнике, в Finder или на рабочем столе.
 2. Нажмите `Ctrl+Alt+Space` (на Mac — `⇧⌘Пробел`). Колесо откроется под курсором и покажет только
-   то, что подходит выделенному.
+   то, что подходит выделенному. В Linux вместо этого щёлкните файлы правой кнопкой и выберите
+   **Konvir**.
 3. Щёлкните сектор. Ход работы видно в маленькой панели в углу, результат появится рядом с
    исходником или в выбранной вами папке. Через пять секунд после последней задачи панель
    уходит — зелёная или красная, с убывающей полоской, чтобы было видно, сколько осталось.
@@ -134,7 +136,7 @@ Konvir их не распространяет: вы ставите их себе
 ## Установка
 
 Все сборки лежат на [странице релизов](https://github.com/KROWIEL/konvir/releases): установщик и
-портативный архив для каждой системы. Новые версии Konvir находит сам и ставит при следующем
+портативный архив для Windows и macOS, AppImage для Linux. Новые версии Konvir находит сам и ставит при следующем
 закрытии, сохраняя ваши настройки.
 
 ### Windows
@@ -181,15 +183,37 @@ Konvir пока не нотаризован Apple, поэтому в первы�
 shasum -a 256 Konvir-osx-Setup.pkg
 ```
 
+### Linux
+
+Любой дистрибутив x64 с FUSE 2: `libfuse2t64` в Ubuntu 24.04, `libfuse2` в Ubuntu постарше и
+Debian, `fuse-libs` в Fedora. Скачайте `Konvir.AppImage`, сделайте его исполняемым и запустите:
+
+```sh
+chmod +x Konvir.AppImage && ./Konvir.AppImage
+```
+
+При первом запуске Konvir добавляет себя в контекстное меню файлового менеджера: в «Файлах» GNOME
+это **Сценарии → Konvir**, в Dolphin, Nemo и Caja — отдельный пункт, и везде — **Открыть с
+помощью**. Не перекладывайте AppImage после запуска: меню указывает на него, а обновления
+заменяют этот же файл. В GNOME значку в трее нужно расширение AppIndicator, в Ubuntu оно включено
+из коробки. FFmpeg и Pandoc ставятся из пакетного менеджера — Konvir покажет команду.
+
+```sh
+sha256sum Konvir.AppImage
+```
+
 ## Поддержка платформ
 
-| | Горячая клавиша | Трей | Выделение в файловом менеджере |
+| | Как открыть колесо | Трей | Где появляется колесо |
 |---|:--:|:--:|:--:|
-| Windows 10/11 | есть | есть | Проводник |
-| macOS 13+ | есть | строка меню | Finder |
-| Linux | в работе | в работе | в работе |
+| Windows 10/11 | горячая клавиша, по выделению в Проводнике | есть | под курсором |
+| macOS 13+ | горячая клавиша, по выделению в Finder | строка меню | под курсором |
+| Linux | контекстное меню файлового менеджера | есть | под курсором в X11, по центру в Wayland |
 
-Ядро конвертации и интерфейс уже кроссплатформенные; Linux не хватает нативного слоя.
+В Linux нет горячей клавиши: Wayland не даёт программе слушать клавиши, нажатые в чужих окнах, а
+ни один рабочий стол Linux не сообщает другим программам, что выделено в его файловом менеджере.
+Контекстное меню решает обе задачи сразу. Положение курсора Wayland тоже держит при себе, поэтому
+там колесо открывается посередине экрана. Перетаскивание файлов на колесо работает везде.
 
 ## Идеи и ошибки
 

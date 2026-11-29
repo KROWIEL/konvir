@@ -12,11 +12,12 @@ Select files, press a shortcut, pick a slice on the wheel. That is the whole pro
 
 [![Download for Windows](https://img.shields.io/badge/Download_for-Windows_10_%2F_11-4f46e5?style=for-the-badge)](https://github.com/KROWIEL/konvir/releases/latest/download/Konvir-win-Setup.exe)
 [![Download for macOS](https://img.shields.io/badge/Download_for-macOS_13+-4f46e5?style=for-the-badge)](https://github.com/KROWIEL/konvir/releases/latest/download/Konvir-osx-Setup.pkg)
+[![Download for Linux](https://img.shields.io/badge/Download_for-Linux_AppImage-4f46e5?style=for-the-badge)](https://github.com/KROWIEL/konvir/releases/latest/download/Konvir.AppImage)
 
 [![Latest release](https://img.shields.io/github/v/release/KROWIEL/konvir?color=4f46e5&label=version)](https://github.com/KROWIEL/konvir/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/KROWIEL/konvir/total?color=4f46e5)](https://github.com/KROWIEL/konvir/releases)
 ![Price: free](https://img.shields.io/badge/price-free-16a34a)
-![Windows and macOS](https://img.shields.io/badge/runs_on-Windows_%7C_macOS-555)
+![Windows, macOS and Linux](https://img.shields.io/badge/runs_on-Windows_%7C_macOS_%7C_Linux-555)
 
 [Website](https://krowiel.github.io/konvir/) · English · [Русский](README.ru.md)
 
@@ -46,7 +47,7 @@ Select files, press a shortcut, pick a slice on the wheel. That is the whole pro
 
 1. Select files in Explorer, in Finder or on the desktop.
 2. Press `Ctrl+Alt+Space` (`⇧⌘Space` on a Mac). The wheel opens under the cursor, showing only what
-   fits the selection.
+   fits the selection. On Linux, right-click the files and choose **Konvir** instead.
 3. Click a slice. Progress appears in a small panel in the corner, and the result lands next to
    the original or in a folder you chose. The panel leaves five seconds after the last job, green
    or red, draining a bar so you can see it going.
@@ -133,8 +134,8 @@ Everything else — images, PDF, spreadsheets, subtitles, archives — works wit
 ## Installing
 
 Every build is on the [Releases page](https://github.com/KROWIEL/konvir/releases): an installer and
-a portable archive for each system. Konvir checks for newer versions on its own and installs them
-when you next close it, keeping your settings.
+a portable archive for Windows and macOS, an AppImage for Linux. Konvir checks for newer versions
+on its own and installs them when you next close it, keeping your settings.
 
 ### Windows
 
@@ -180,16 +181,38 @@ password once, at its first update.
 shasum -a 256 Konvir-osx-Setup.pkg
 ```
 
+### Linux
+
+Any x64 distribution with FUSE 2: `libfuse2t64` on Ubuntu 24.04, `libfuse2` on older Ubuntu and
+Debian, `fuse-libs` on Fedora. Download `Konvir.AppImage`, make it executable and run it:
+
+```sh
+chmod +x Konvir.AppImage && ./Konvir.AppImage
+```
+
+On its first start Konvir adds itself to the file manager's right-click menu: under
+**Scripts → Konvir** in GNOME Files, as a menu item of its own in Dolphin, Nemo and Caja, and in
+**Open With** everywhere. Keep the AppImage where you put it — the menu points at it, and updates
+replace that same file. On GNOME the tray icon needs the AppIndicator extension, which Ubuntu
+ships turned on. FFmpeg and Pandoc come from your package manager; Konvir shows the command.
+
+```sh
+sha256sum Konvir.AppImage
+```
+
 ## Platform support
 
-| | Shortcut | Tray | File manager selection |
+| | Opening the wheel | Tray | Wheel position |
 |---|:--:|:--:|:--:|
-| Windows 10/11 | yes | yes | Explorer |
-| macOS 13+ | yes | menu bar | Finder |
-| Linux | in progress | in progress | in progress |
+| Windows 10/11 | shortcut, on the Explorer selection | yes | at the cursor |
+| macOS 13+ | shortcut, on the Finder selection | menu bar | at the cursor |
+| Linux | file manager's right-click menu | yes | at the cursor on X11, centred on Wayland |
 
-The conversion core and the interface are already cross-platform; what Linux is missing is the
-native layer.
+Linux has no global shortcut: Wayland does not let a program listen to keys pressed in other
+windows, and no Linux desktop tells other programs what is selected in its file manager. The
+right-click menu does both jobs at once. Wayland also keeps the cursor position to itself, which
+is why the wheel opens in the middle of the screen there. Dropping files on the wheel works
+everywhere.
 
 ## Ideas and bugs
 
